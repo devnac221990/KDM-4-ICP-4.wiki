@@ -18,7 +18,7 @@ c) Orderby - Orderby action will return the dataset values in the order either a
 The objective was to perform three different transformations on the dataset using apache spark and Hadoop.
 
 # Design and Implementation:
-1) Groupby
+## 1) Groupby
 The Groupby transformation is used to filter out the required attributes from a given data set, the order of elements although may not be same the unnecessary data can be filtered viewing only the particular set or group of data.
 The code was designed to group the tenure attribute with the sum of total charges and show the result accordingly.
 
@@ -55,7 +55,7 @@ only showing top 20 rows
 # Result Snapshot:
 ![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/7%20group%20by%20transformation.JPG?raw=true)
 
-2) Sort by
+## 2) Sort by
 The sort by command is used to sort the key and values pairs from a given dataset in ascending or descending order. 
 To execute this transformation I created a data frame from the dataset consisting of customer ID, monthly charges and total charges, the numerical values can help in understanding the sorting function. After creating a data frame as shown below, the sorting transformation is applied
 
@@ -100,7 +100,7 @@ root
 
 ![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/5%20transformation%20sort%20and%20order.JPG?raw=true)
 
-3) Orderby
+## 3) Orderby
 
 The order command is used to sort the key and values pairs from a given dataset in the respective order ascending or descending. 
 To execute this transformation I created a data frame from the dataset consisting of customer ID, monthly charges and total charges, the numerical values can help in understanding the ordering function. After creating a data frame as shown below, the orderby transformation is applied
@@ -163,7 +163,7 @@ The objective was to perform three different actions on the dataset using apache
 
 
 # Design and Implementation:
-1) Count
+## 1) Count
 The count action is performed to count the respective number of elements in the dataset either cells or it can be values of a respective attribute. The count action is performed here to count the total number of cells in the dataset.
 Using the count command we can see the result as follows:
 
@@ -179,7 +179,7 @@ Using the count command we can see the result as follows:
 
 ![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/8%20action%20count.JPG?raw=true)
 
-2) Write
+## 2) Write
 
 The write action is performed to save the result obtained after performing the actions or transformations on the dataset or to save the file with another name. 
 In the code the name of the file and the destination path is provided where to save the file. When I used the command i provided the google drive path to save the file and saved the file viewing the results.
@@ -193,7 +193,7 @@ In the code the name of the file and the destination path is provided where to s
 
 ![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/11%20action%20write%20file%20result.JPG?raw=true)
 
-3) Collect
+## 3) Collect
 
 The collect command is used to see the amount of time it takes to collect the data from the corresponding dataset. Using the below command the collect command is used to calculate the amount of time in seconds.
 
@@ -213,7 +213,7 @@ The collect command is used to see the amount of time it takes to collect the da
 
 ![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/9%20collect%20transformation.JPG?raw=true)
 
-4) Parallelize
+## 4) Parallelize
 
 The parallelize() method is the SparkContext's parallelize method to create a parallelized collection. This allows Spark to distribute the data across multiple nodes, instead of depending on a single node to process the data.
 
