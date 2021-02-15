@@ -1,5 +1,9 @@
 # Build the spark session by executing the source code and make sure you are able to run the code.
 
+![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/1.JPG?raw=true)
+![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/2.JPG?raw=true)
+![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/3.JPG?raw=true)
+![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/4.JPG?raw=true)
 # Create a Spark project, to perform the data analysis on the given data.csv file:
 # 1)Perform at least 3 transformations on data.csv file.
 
@@ -189,10 +193,72 @@ In the code the name of the file and the destination path is provided where to s
 
 ![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/11%20action%20write%20file%20result.JPG?raw=true)
 
+3) Collect
+
+The collect command is used to see the amount of time it takes to collect the data from the corresponding dataset. Using the below command the collect command is used to calculate the amount of time in seconds.
+
+# Code Snippet
+- Import time to run the collect command and determine the amount of time taken to collect the data
+**from time import time**
+**t0 = time()**
+**all_raw_data = df.collect()**
+**tt = time() - t0**
+**print ("Data collected in {} seconds".format(round(tt,3)))**
+
+# Result Snippet
+
+**Data collected in 0.55 seconds**
+
+# Result Snapshot
+
+![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/9%20collect%20transformation.JPG?raw=true)
+
+4) Parallelize
+
+The parallelize() method is the SparkContext's parallelize method to create a parallelized collection. This allows Spark to distribute the data across multiple nodes, instead of depending on a single node to process the data.
+
+# Code Snippet
+-creating a schema structure datatype
+schema = StructType(
+    [
+        StructField(name = "customerID", dataType= StringType(), nullable= True),
+        StructField(name = "gender", dataType= StringType(), nullable= True),
+        StructField(name = "Partner", dataType= StringType(), nullable= True),
+    ]
+)
+rows = [
+        Row("7590-VHVEG","Female","Yes"),
+        Row("5575-GNVDE","Male","No"),
+        Row("3668-QPYBK","Male","No"),
+]
+parallelizeRows = spark.sparkContext.parallelize(rows)
+df = spark.createDataFrame(parallelizeRows,schema)
+df.show()
+
+# Result Snippet
+
++----------+------+-------+
+|customerID|gender|Partner|
++----------+------+-------+
+|7590-VHVEG|Female|    Yes|
+|5575-GNVDE|  Male|     No|
+|3668-QPYBK|  Male|     No|
++----------+------+-------+
+
+# Result Snapshot
+
+![Alt text](https://github.com/devnac221990/KDM-4-ICP-4/blob/main/Screenshots/6%20action%20parallelize.JPG?raw=true)
+
 
 # Video Link: https://github.com/devnac221990/KDM-4-ICP-4/tree/main/video
 
 
-e.	Conclusion 
+# Conclusion 
+
 i.	What you have learned from the ICP
+The ICP helped me learn about the different types of operation performed on spark actions and transformations respectively. Also how to install spark and Hadoop on google colab helps in coding and performing the operations on the task easier.
+
+
 ii.	What the challenge you have faced
+
+The challenge I faced, in particular, was how to apply the transformations on the dataset which required importing the necessary libraries.
